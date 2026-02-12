@@ -1,13 +1,12 @@
 import { useAuth } from "@/components/context/auth-context";
-import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, StyleSheet, Text, TextInput, View } from "react-native";
+import Button from "@/components/ui/button";
 
 export default function LoginScreen() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const router = useRouter();
-  const {login} = useAuth();
+  const {login, loading} = useAuth();
 
   const handleUsernameChange = (text: string) => {
     setUsername(text);
@@ -20,7 +19,6 @@ export default function LoginScreen() {
   const handleLogin = () => {
     try{
       login(username, password);
-      router.replace("/(tabs)");
     } catch (error) {
       Alert.alert("Error de autenticación", (error as Error).message);
     }
@@ -56,9 +54,13 @@ export default function LoginScreen() {
           />
         </View>
 
-        <Pressable style={styles.button} onPress={handleLogin}>
-          <Text style={styles.buttonText}>Iniciar sesión</Text>
-        </Pressable>
+        <Button 
+          type="primary"
+          text="Iniciar sesión" 
+          onPress={handleLogin}
+          disabled={!username || !password}
+          loading={loading}
+        />
         
         <Text style={styles.link}>¿No tienes cuenta? Regístrate</Text>
       
@@ -70,7 +72,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#646464e3',
+    backgroundColor: '#00000073',
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -114,27 +116,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 0,
   },
-  button: {
-    marginTop: 16,
-    backgroundColor: '#1DB954',
-    paddingVertical: 12,
-    borderRadius: 24,
-    alignItems: 'center',
-    width: '100%',
-  },
-  buttonText: {
-    color: '#000',
-    fontWeight: '700',
-  },
   link: {
     color: '#b3b3b3',
     marginTop: 14,
     alignSelf: 'center',
     width: '100%',
     textAlign: 'center',
-  },
-  text: {
-    color: 'white',
-    fontWeight: 'bold',
   },
 });

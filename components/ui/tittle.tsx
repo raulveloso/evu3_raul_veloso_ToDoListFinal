@@ -17,8 +17,9 @@ export default function Tittle({ style, children }: TittleProps) {
 const styles = StyleSheet.create({
   tittle: {
     fontSize: 30,
-    marginBottom: 10,
+    marginBottom: 20,
     fontWeight: 'bold',
     textAlign: 'center',
+    alignContent: 'center',
   },
 });
